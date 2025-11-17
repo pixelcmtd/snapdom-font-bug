@@ -1,0 +1,38 @@
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="https://fonts.chrissx.de/unifont" slot="head" />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>This is an example page.</h1>
+		<a id="screenshot">Take a Screenshot</a>
+	</body>
+</html>
+
+<style>
+	body {
+		background-color: black;
+		color: white;
+	}
+	h1 {
+		font-family: Unifont, monospace;
+	}
+</style>
+
+<script>
+	import { snapdom } from "@zumer/snapdom";
+
+	document.getElementById("screenshot")!.onclick = async () => {
+		await snapdom.download(document.body, {
+			embedFonts: true,
+			filename:
+				"example " +
+				new Date()
+					.toISOString()
+					.replace(/\....Z$/, "")
+					.replace(/^.*T/, " "),
+			cache: "disabled",
+		});
+	};
+</script>
