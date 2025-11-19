@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "@zumer/snapdom": "^1.9.14",
-    "astro": "^5.15.8"
+    "astro": "^5.15.9"
   }
 }
